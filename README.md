@@ -1,27 +1,31 @@
+# Module B: Inventory model for plant maintenance items (Excel-compatible workbook)
+
+**All inputs are SIMULATED (made-up numbers for practice). Results show the method, not real plant costs.**
+
 ## Question
-How did Nigeria's crude oil output change month by month in 2026, and which export streams account for most of it?
+For 5 maintenance items, when should we reorder, how much should we order each time, and what does it cost to stock them?
 
-## What I did
-- Cleaned the NUPRC PDF tables in Power Query (398 rows).
-- Loaded them into SQLite and wrote 6 SQL queries (GROUP BY, JOIN, window function, subquery).
-- Built a Power BI dashboard and one DAX measure.
+## What I built
+- Reorder point = daily usage x lead time + safety stock
+- Inventory value at reorder point = reorder point x unit cost
+- Economic order quantity (EOQ) = square root of (2 x annual demand x order cost / holding cost)
+- Orders per year, annual stocking cost at EOQ, and handling cost per unit
+- A test: ordering 2x EOQ instead of EOQ
 
-## Findings
-- Total crude rose from 1459.24 kbpd in January to 1522.42 in November (+4.3%), peaking at 1555.21 in June, with a dip to 1313.68 in February.
-- The top 5 streams made up about 67% of November crude: Bonny 20.9%, Forcados 19.3%, Qua Iboe 10.7%, Escravos 8.4%, Bonga 7.5%.
-- Condensate rose from 168.22 kbpd in January to 194.33 in November (+15.5%).
-
-## Checks
-All monthly totals match the PDF totals within 0.02.
+## Results (simulated data)
+- Reorder points: 38, 57, 20, 12, 104 units
+- EOQ: 80.55, 233.99, 81.06, 36.99, 132.36 units
+- Total annual stocking cost at EOQ: 2961.30 USD
+- Costliest item: Lube oil drum, 810.56 USD a year (about 27% of the total)
+- Ordering 2x EOQ raises annual cost by exactly 25% for every item, because at EOQ ordering cost equals holding cost
 
 ## Limits
-- Data is provisional.
-- Bonga's February figure (2.02) is unexplained in the source.
-- SIMULATED_downtime contains made-up numbers, used only to practise JOINs.
-- Aje reported no production, so it has no rows.
+- Data is simulated; no real plant demand or prices were used
+- EOQ assumes steady demand, fixed lead time, and no bulk discounts
+- Safety stock was set by hand, not calculated from demand variability
 
 ## Files
-- production_clean.csv: cleaned data from the NUPRC report (398 rows)
-- queries.sql: setup and 6 SQL queries (SQLite)
-- ModuleA_NUPRC.pbix: Power BI dashboard
-Source: NUPRC. Data is provisional.
+- ModuleB_inventory.xlsx: the model (tabs: Inputs, Calc, Formulas)
+
+## Tools
+Excel formulas (SQRT, SUM, MAX, MATCH, cross-sheet references), delivered as an .xlsx workbook.
